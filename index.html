@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jarred - Vaping Portfolio</title>
+
+<style>
+/* ===== GENERAL ===== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0d0d0d;
+    color: white;
+    scroll-behavior: smooth;
+}
+
+h1, h2 {
+    margin: 0;
+}
+
+/* ===== NAVBAR ===== */
+nav {
+    position: fixed;
+    width: 100%;
+    background: rgba(0,0,0,0.85);
+    backdrop-filter: blur(10px);
+    padding: 15px 0;
+    text-align: center;
+    z-index: 1000;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 20px;
+    font-weight: bold;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+/* Animated underline */
+nav a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #00ffff;
+    left: 0;
+    bottom: -5px;
+    transition: 0.3s;
+}
+
+nav a:hover::after {
+    width: 100%;
+}
+
+/* Slight scale effect on hover */
+nav a:hover {
+    transform: scale(1.1);
+}
+
+/* ===== HERO ===== */
+.hero {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(-45deg, #000000, #111111, #1a1a1a);
+    background-size: 400% 400%;
+    animation: gradient 10s ease infinite;
+    text-align: center;
+}
+
+.hero h1 {
+    font-size: 3em;
+}
+
+.hero p {
+    opacity: 0.7;
+}
+
+/* ===== BUTTON ===== */
+.btn {
+    margin-top: 20px;
+    padding: 12px 30px;
+    border-radius: 30px;
+    border: none;
+    background: linear-gradient(90deg, #00ffff, #0077ff);
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    position: relative;
+}
+
+.btn:hover {
+    box-shadow: 0 0 20px #00ffff;
+    transform: translateY(-5px) scale(1.05);
+}
+
+.btn:active {
+    animation: bounce 0.3s;
+}
+
+/* ===== SECTIONS ===== */
+section {
+    min-height: 100vh;
+    padding: 120px 20px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(50px);
+    transition: 0.8s ease;
+}
+
+section.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== PROJECT CARDS ===== */
+.projects {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+}
+
+.card {
+    background: #1a1a1a;
+    padding: 20px;
+    width: 250px;
+    border-radius: 10px;
+    transition: 0.4s;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 0 20px #00ffff55;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+@keyframes bounce {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+    .projects {
+        flex-direction: column;
+        align-items: center;
+    }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#projects">Projects</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero" id="home">
+    <h1>Side Effects About Vaping</h1>
+    <p>Sarzuelo Jarred</p>
+    <button class="btn" onclick="scrollToSection('about')">Learn More</button>
+</div>
+
+<!-- ABOUT SECTION -->
+<section id="about">
+    <h2>What is Vaping?</h2>
+    <p>
+        Vaping refers to the act of inhaling a vapor produced by an electronic cigarette (e-cigarette) or other vaping device. 
+        Unlike traditional cigarettes, which rely on burning tobacco to produce smoke, vaping devices use a battery-powered heating element to turn a liquid—often called e-liquid or vape juice—into an aerosol that can be inhaled. 
+        This e-liquid typically contains nicotine, which is an addictive substance, along with flavorings, propylene glycol, vegetable glycerin, and other chemicals that help create the vapor. 
+        Users inhale this aerosol into their lungs, often experiencing a sensation similar to smoking, but without the smoke, ash, and combustion byproducts that come from burning tobacco. 
+        While vaping is sometimes marketed as a safer alternative to smoking, it is not risk-free, as it can still lead to nicotine addiction and expose the lungs to potentially harmful substances.
+    </p>
+</section>
+
+<!-- SIDE EFFECTS -->
+<section id="projects">
+    <h2>Side Effects of Vaping</h2>
+    <div class="projects">
+        <div class="card">
+            <h3>Nicotine Addiction</h3>
+            <p>Highly addictive and affects brain development in teens and young adults.</p>
+        </div>
+        <div class="card">
+            <h3>Lung Irritation</h3>
+            <p>Causes coughing, chest pain, breathing problems, and serious lung injury.</p>
+        </div>
+        <div class="card">
+            <h3>Heart Risks</h3>
+            <p>Raises heart rate and blood pressure, putting extra strain on the heart.</p>
+        </div>
+    </div>
+</section>
+
+<script>
+/* Smooth scroll for button and navbar links */
+function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: "smooth" });
+}
+
+/* Animate sections on scroll */
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll", () => {
+    sections.forEach(section => {
+        const top = section.getBoundingClientRect().top;
+        if(top < window.innerHeight - 100) section.classList.add("active");
+    });
+});
+
+/* Animate navbar links when clicked */
+const navLinks = document.querySelectorAll("nav a");
+navLinks.forEach(link => {
+    link.addEventListener("click", (e) => {
+        link.style.transform = "scale(1.2)";
+        setTimeout(() => link.style.transform = "scale(1)", 300);
+    });
+});
+</script>
+
+</body>
+</html>
